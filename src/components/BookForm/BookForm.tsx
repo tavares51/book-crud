@@ -25,9 +25,12 @@ export function BookForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
   const [form, setForm] = useState<BookFormValues>(() => normalize(initial ?? {}))
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const [coverFile, setCoverFile] = useState<File | null>(null)
+  const [dateInput, setDateInput] = useState('')
 
   useEffect(() => {
-    setForm(normalize(initial ?? {}))
+    const normalized = normalize(initial ?? {})
+    setForm(normalized)
+    setDateInput(toBrDate(normalized.dataPublicacao))
     setCoverFile(null)
   }, [initial?.id])
 
@@ -36,8 +39,9 @@ export function BookForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
     if (!form.titulo.trim()) e.titulo = 'Título é obrigatório'
     if (!form.autor.trim()) e.autor = 'Autor é obrigatório'
     if (!form.dataPublicacao) e.dataPublicacao = 'Data de publicação é obrigatória'
-    if (!form.resumo.trim() || form.resumo.trim().length < 20)
-      e.resumo = 'Resumo deve ter pelo menos 20 caracteres'
+    const resumoLen = form.resumo.trim().length
+    if (!resumoLen || resumoLen < 20) e.resumo = 'Resumo deve ter pelo menos 20 caracteres'
+    if (resumoLen > 1000) e.resumo = 'Resumo nao pode ultrapassar 1000 caracteres'
     if (
       form.coverUrl &&
       !/^https?:\/\/.+/i.test(form.coverUrl) &&
@@ -92,11 +96,15 @@ export function BookForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
           <label className="stack">
             <span className="sr-only">Data de publicação</span>
             <input
-              type="date"
-              value={form.dataPublicacao}
-              onChange={(e) => setForm((p) => ({ ...p, dataPublicacao: e.target.value }))}
+              value={dateInput}
+              onChange={(e) => {
+                const value = e.target.value
+                setDateInput(value)
+                const iso = toIsoDate(value)
+                setForm((p) => ({ ...p, dataPublicacao: iso }))
+              }}
               className="field field-pill"
-              placeholder="Data de publicação"
+              placeholder="Data de publicação (dd/mm/aaaa)"
             />
             {errors.dataPublicacao ? (
               <small style={{ color: 'crimson' }}>{errors.dataPublicacao}</small>
@@ -160,6 +168,7 @@ export function BookForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
           rows={5}
           className="field field-pill"
           placeholder="Descrição"
+          maxLength={1000}
         />
         {errors.resumo ? <small style={{ color: 'crimson' }}>{errors.resumo}</small> : null}
       </label>
@@ -179,4 +188,20 @@ export function BookForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
       </div>
     </form>
   )
+}
+
+function toBrDate(value: string) {
+  if (!value) return ''
+  const parts = value.split('-')
+  if (parts.length !== 3) return value
+  const [year, month, day] = parts
+  if (!year || !month || !day) return value
+  return `${day}/${month}/${year}`
+}
+
+function toIsoDate(value: string) {
+  const match = value.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)
+  if (!match) return ''
+  const [, day, month, year] = match
+  return `${year}-${month}-${day}`
 }
