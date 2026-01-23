@@ -29,7 +29,7 @@ A interface segue o prototipo do desafio, com responsividade e foco em usabilida
 - Busca por titulo, autor e resumo
 
 ## Requisitos
-- Node.js 18+ (ou superior)
+- Node.js 20.19+ (ou 22.12+)
 - npm (ou yarn/pnpm)
 - Back-end rodando em `http://localhost:8000`
 
