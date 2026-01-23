@@ -170,6 +170,9 @@ export function BookForm({ initial, submitLabel, onSubmit, onCancel }: Props) {
           placeholder="Descrição"
           maxLength={1000}
         />
+        <small style={{ color: '#666' }}>
+          {form.resumo.length}/1000
+        </small>
         {errors.resumo ? <small style={{ color: 'crimson' }}>{errors.resumo}</small> : null}
       </label>
 

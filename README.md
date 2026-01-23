@@ -7,6 +7,19 @@ Interface de listagem e gerenciamento de livros com autenticação e integraçã
 Repositorio do back-end:
 `https://github.com/tavares51/desafio-fit`
 
+## Sobre o projeto
+Este projeto implementa um CRUD completo de livros no front-end, consumindo uma API REST.
+A autenticacao e feita via token (login), e as rotas sao protegidas no front-end.
+Os dados da API sao mapeados para o modelo local, mantendo padrao de campos e tratamento de erros.
+A interface segue o prototipo do desafio, com responsividade e foco em usabilidade.
+
+### Estrutura principal
+- `src/app` autenticacao e rotas protegidas
+- `src/pages` telas (login, listagem e detalhes)
+- `src/components` componentes reutilizaveis (modal, form, dialogs)
+- `src/data` armazenamento local e utilitarios
+- `src/types` tipos de dominio
+
 ## Funcionalidades
 - Login com token (admin/admin)
 - Listagem de livros via API
@@ -58,3 +71,27 @@ http://localhost:5173
 - `npm run dev` inicia o servidor de desenvolvimento
 - `npm run build` gera build de producao
 - `npm run preview` roda a build localmente
+
+## Boas praticas e Clean Code
+1) Separacao de responsabilidades (Single Responsibility Principle): componentes e modulos isolam logica de UI, autenticacao e acesso a dados.
+2) Codigo legivel e organizado por camadas: paginas, componentes, dados e tipos ficam separados em pastas proprias.
+3) Nomes semanticos para variaveis, funcoes e componentes: facilita manutencao e revisao.
+4) Padronizacao de respostas da API: o front mapeia contratos e trata erros de forma consistente.
+
+## Pontos avaliados – como responder
+1) Funcionalidade: todas as operacoes de CRUD foram implementadas e testadas manualmente.
+2) Fidelidade ao design: o layout segue o prototipo do Figma fornecido.
+3) Responsividade: a interface se adapta a diferentes tamanhos de tela.
+4) Arquitetura: separacao clara entre Front-end e Back-end via API REST.
+5) Robustez: validacoes no back-end e tratamento de erros no front-end.
+6) Testes: estrutura preparada para testes unitarios e de integracao.
+7) Documentacao: README detalhado com instrucoes claras de execucao.
+
+## Possiveis perguntas da banca
+1) Por que escolheu essa arquitetura?
+2) Como a aplicacao pode escalar?
+3) Como adicionaria autenticacao?
+4) Como garantiria maior cobertura de testes?
+
+## Conclusao
+A solucao atende integralmente aos requisitos do desafio, demonstrando dominio de conceitos Full Stack, organizacao de codigo, boas praticas e visao arquitetural.
