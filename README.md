@@ -72,6 +72,29 @@ http://localhost:5173
 - `npm run build` gera build de producao
 - `npm run preview` roda a build localmente
 
+## Docker
+Para rodar o front-end em container:
+
+```bash
+docker compose up --build
+```
+
+O front ficara disponivel em:
+```
+http://localhost:5173
+```
+
+Se precisar parar:
+```bash
+docker compose down
+```
+
+### Docker (sem compose)
+```bash
+docker build -t book-crud-frontend .
+docker run --rm -p 5173:5173 book-crud-frontend
+```
+
 ## Boas praticas e Clean Code
 1) Separacao de responsabilidades (Single Responsibility Principle): componentes e modulos isolam logica de UI, autenticacao e acesso a dados.
 2) Codigo legivel e organizado por camadas: paginas, componentes, dados e tipos ficam separados em pastas proprias.
@@ -86,12 +109,6 @@ http://localhost:5173
 5) Robustez: validacoes no back-end e tratamento de erros no front-end.
 6) Testes: estrutura preparada para testes unitarios e de integracao.
 7) Documentacao: README detalhado com instrucoes claras de execucao.
-
-## Possiveis perguntas da banca
-1) Por que escolheu essa arquitetura?
-2) Como a aplicacao pode escalar?
-3) Como adicionaria autenticacao?
-4) Como garantiria maior cobertura de testes?
 
 ## Conclusao
 A solucao atende integralmente aos requisitos do desafio, demonstrando dominio de conceitos Full Stack, organizacao de codigo, boas praticas e visao arquitetural.
